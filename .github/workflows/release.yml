@@ -4,6 +4,13 @@ on:
   push:
     tags:
       - 'v*.*.*'
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing version tag to build and draft (for example v0.3.1)
+        required: true
+        default: v0.3.1
+        type: string
 
 permissions:
   contents: write
@@ -32,7 +39,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install Rust target
+      - name: Install Rust targets
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-apple-darwin,x86_64-apple-darwin
@@ -40,11 +47,14 @@ jobs:
       - name: Install JavaScript dependencies
         run: npm install
 
-      - name: Verify version matches tag
+      - name: Verify requested tag matches package version
         shell: bash
+        env:
+          REQUESTED_TAG: ${{ inputs.release_tag }}
         run: |
-          VERSION="${GITHUB_REF_NAME#v}"
-          node -e 'const p=require("./package.json"); if(p.version!==process.argv[1]) process.exit(1)' "$VERSION"
+          TAG="${REQUESTED_TAG:-${GITHUB_REF_NAME}}"
+          VERSION="${TAG#v}"
+          node -e 'const p=require("./package.json"); if(p.version!==process.argv[1]) { console.error("package.json version does not match release tag"); process.exit(1) }' "$VERSION"
 
       - name: Build, sign and upload Tauri artifacts + updater manifest
         uses: tauri-apps/tauri-action@v1
@@ -53,8 +63,8 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
-          tagName: ${{ github.ref_name }}
-          releaseName: OperaSYNC ${{ github.ref_name }}
+          tagName: ${{ inputs.release_tag || github.ref_name }}
+          releaseName: OperaSYNC ${{ inputs.release_tag || github.ref_name }}
           releaseBody: |
             Official OperaSYNC release.
 
