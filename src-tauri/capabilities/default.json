@@ -1,0 +1,12 @@
+{
+  "identifier": "default",
+  "description": "OperaSYNC main desktop window and official signed updater permissions.",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default",
+    "updater:default",
+    "process:default"
+  ]
+}

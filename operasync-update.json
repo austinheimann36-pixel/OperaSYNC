@@ -1,0 +1,23 @@
+{
+  "version": "0.3.0",
+  "notes": "Introduces the HQ animated OperaSYNC updater loader with native live download progress, percentage and ETA; enables the official HTTPS signed update feed for packaged clients; adds GitHub Actions release publishing for Apple Silicon and Intel Mac builds; adds admin-only release signing setup and version publishing scripts. Development builds retain local ZIP updates.",
+  "files": [
+    "src/main.js",
+    "src/style.css",
+    "package.json",
+    "src-tauri/src/main.rs",
+    "src-tauri/Cargo.toml",
+    "src-tauri/tauri.conf.json",
+    "src-tauri/updater/OperaSYNCUpdater.swift",
+    "src-tauri/resources/OperaSYNC-loader-HQ.mp4",
+    "src-tauri/resources/OperaSYNCUpdater",
+    "src-tauri/capabilities/default.json",
+    ".github/workflows/release.yml",
+    "scripts/build-updater-helper.mjs",
+    "scripts/configure-updater.mjs",
+    "scripts/bump-version.mjs",
+    "scripts/publish-release.sh",
+    "README.md",
+    "RELEASE-SERVER-SETUP.md"
+  ]
+}
