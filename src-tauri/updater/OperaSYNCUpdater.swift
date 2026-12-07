@@ -47,7 +47,7 @@ struct UpdateJob: Codable {
     let appPid: Int32
     let parentProcesses: [ProcessIdentity]
     let path: String
-    let loaderVideoPath: String? = nil
+    var loaderVideoPath: String?
 }
 
 struct RemoteMonitorConfiguration: Codable {
