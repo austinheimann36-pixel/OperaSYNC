@@ -4,7 +4,7 @@ import { check as checkForSignedUpdate } from "@tauri-apps/plugin-updater";
 import { relaunch } from "@tauri-apps/plugin-process";
 import "./style.css";
 
-const APP_VERSION = "0.3.0";
+const APP_VERSION = "0.3.1";
 
 const STORAGE_KEYS = {
   workspaces: "operasync.workspaces.v1",
