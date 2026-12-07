@@ -1,6 +1,6 @@
 [package]
 name = "operasync"
-version = "0.3.1"
+version = "0.3.2"
 description = "OperaSYNC desktop command deck"
 authors = ["OperaSYNC"]
 edition = "2021"
